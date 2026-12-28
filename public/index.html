@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Calculadora de Boleta de Honorarios 2027 · Bruto y líquido con retención 16%</title>
+  <meta name="description" content="Calcula gratis tu boleta de honorarios en Chile: de bruto a líquido o cuánto cobrar para recibir un monto exacto. Retención 2027 del 16%, también 2025, 2026 y 2028." />
+  <link rel="canonical" href="https://calculadora-boleta-honorarios.pages.dev/" />
+  <meta name="theme-color" content="#1f3b63" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Calculadora de Boleta de Honorarios 2027" />
+  <meta property="og:description" content="De bruto a líquido, o cuánto cobrar para recibir lo que necesitas. Retención 16% en 2027. Gratis y sin registrarte." />
+  <meta property="og:url" content="https://calculadora-boleta-honorarios.pages.dev/" />
+  <meta property="og:image" content="https://calculadora-boleta-honorarios.pages.dev/og.png" />
+  <meta property="og:locale" content="es_CL" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="/fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Boleta de Honorarios",
+    "url": "https://calculadora-boleta-honorarios.pages.dev/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Cualquiera (navegador web)",
+    "inLanguage": "es-CL",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CLP" },
+    "description": "Calculadora gratis de boleta de honorarios en Chile: bruto, retención y líquido con las tasas 2025 a 2028."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "¿Cuál es la retención de la boleta de honorarios en 2027?", "acceptedAnswer": { "@type": "Answer", "text": "En 2027 la retención es de 16% del monto bruto. Fue 14,5% en 2025 y 15,25% en 2026, y sube a 17% en 2028, según el calendario de la Ley 21.133." } },
+      { "@type": "Question", "name": "¿Cómo calculo el líquido de una boleta de honorarios?", "acceptedAnswer": { "@type": "Answer", "text": "Multiplica el bruto por la tasa del año para obtener la retención y réstala del bruto. Con 16%, una boleta de $1.000.000 retiene $160.000 y el líquido es $840.000." } },
+      { "@type": "Question", "name": "¿Cuánto tengo que cobrar en bruto para recibir un monto líquido?", "acceptedAnswer": { "@type": "Answer", "text": "Divide el líquido que quieres recibir por (1 menos la tasa). Con 16%, para recibir $840.000 debes emitir la boleta por $1.000.000. La calculadora ajusta el redondeo al peso." } },
+      { "@type": "Question", "name": "¿Qué pasa si mi cliente no retiene?", "acceptedAnswer": { "@type": "Answer", "text": "Si el cliente no está obligado a retener, por ejemplo una persona natural sin actividad comercial, recibes el bruto completo y tú debes pagar ese mismo porcentaje en tu Formulario 29 del mes siguiente." } },
+      { "@type": "Question", "name": "¿La retención se pierde?", "acceptedAnswer": { "@type": "Answer", "text": "No. Se abona en la Operación Renta de abril del año siguiente, donde se usa para pagar tus cotizaciones previsionales e impuesto. Según tu caso puede quedar saldo a devolver o a pagar." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <p class="kicker">Chile · Gratis · Sin registro</p>
+      <h1>Calculadora de boleta de honorarios</h1>
+      <p class="lead">Calcula el líquido de tu boleta, o cuánto cobrar en bruto para recibir lo que necesitas.</p>
+    </header>
+
+    <section class="card calc" aria-label="Calculadora">
+      <div class="row">
+        <div class="modes" role="radiogroup" aria-label="Qué conoces">
+          <button type="button" role="radio" data-mode="gross" aria-checked="true">Sé el bruto</button>
+          <button type="button" role="radio" data-mode="net" aria-checked="false">Quiero recibir</button>
+        </div>
+        <label class="year">Año
+          <select id="year" aria-label="Año de la boleta"></select>
+        </label>
+      </div>
+
+      <label class="amount">
+        <span id="amount-label">Monto bruto de la boleta</span>
+        <input id="amount" inputmode="numeric" autocomplete="off" placeholder="$0" aria-describedby="amount-hint" />
+        <small id="amount-hint">Escribe el monto en pesos, sin decimales.</small>
+      </label>
+
+      <div class="receipt" aria-live="polite">
+        <div class="line"><span>Bruto (lo que dice la boleta)</span><strong id="out-gross">$0</strong></div>
+        <div class="line minus"><span>Retención <em id="out-rate">16%</em></span><strong id="out-withholding">$0</strong></div>
+        <div class="line total"><span>Líquido (lo que recibes)</span><strong id="out-net">$0</strong></div>
+      </div>
+      <div class="actions">
+        <button type="button" id="copy" class="ghost">Copiar resultado</button>
+        <span id="copied" class="copied" role="status"></span>
+      </div>
+      <p class="note" id="note">Si tu cliente no retiene, recibes el bruto completo y tú pagas esa retención en tu Formulario 29 del mes siguiente.</p>
+    </section>
+
+    <aside class="card promo">
+      <div>
+        <h2>¿Emites varias boletas al mes?</h2>
+        <p>La planilla <strong>Control de Boletas de Honorarios 2027</strong> lleva todas tus boletas, te avisa cuáles están vencidas y quién te debe, y te arma el resumen mensual para el F29 y la Operación Renta. Para Excel y Google Sheets.</p>
+      </div>
+      <a class="buy" id="buy" href="https://rmstudiogames.gumroad.com/l/boletas-honorarios-2027?utm_source=calculadora-honorarios&amp;utm_medium=web" target="_blank" rel="noopener">Ver la planilla · US$7</a>
+    </aside>
+
+    <section class="card info">
+      <h2>Tasas de retención por año</h2>
+      <table>
+        <thead><tr><th>Año</th><th>Retención</th><th>Líquido de $1.000.000</th></tr></thead>
+        <tbody id="rates"></tbody>
+      </table>
+      <p class="small">Calendario de la Ley 21.133, publicado por el SII. La tasa se aplica según la fecha de emisión de la boleta.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <details open>
+        <summary>¿Cómo calculo el líquido?</summary>
+        <p>Multiplica el bruto por la tasa del año para obtener la retención y réstala del bruto. Con 16%, una boleta de $1.000.000 retiene $160.000 y recibes $840.000.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto cobro para recibir un monto exacto?</summary>
+        <p>Divide lo que quieres recibir por (1 − tasa). Con 16%, para recibir $840.000 emites por $1.000.000. Elige <em>Quiero recibir</em> arriba y la calculadora ajusta el redondeo al peso.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa si mi cliente no retiene?</summary>
+        <p>Las empresas y personas con contabilidad retienen y pagan al SII por ti. Si tu cliente no está obligado a retener, por ejemplo una persona natural sin actividad comercial, recibes el bruto completo y tú debes declarar y pagar ese porcentaje en tu Formulario 29 del mes siguiente.</p>
+      </details>
+      <details>
+        <summary>¿La retención se pierde?</summary>
+        <p>No. En la Operación Renta de abril del año siguiente se descuenta de lo que debes: con ella se pagan tus cotizaciones previsionales y tu impuesto. Según tus ingresos puede quedar saldo a devolver o a pagar.</p>
+      </details>
+      <p class="small">Esta calculadora es una ayuda y no reemplaza la asesoría de un contador. Revisa siempre la información oficial del SII.</p>
+    </section>
+
+    <footer class="foot">
+      <p>Hecho por <a href="https://rmstudiogames.gumroad.com/" target="_blank" rel="noopener">RM Studio</a>. No guardamos tus datos: todo se calcula en tu navegador.</p>
+    </footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

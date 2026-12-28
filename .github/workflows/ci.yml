@@ -1,0 +1,16 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/*.test.js
+      - name: Every local file the page references exists
+        run: node -e "const fs=require('fs');const h=fs.readFileSync('public/index.html','utf8');const refs=[...h.matchAll(/(?:href|src)=\"(\/[^\"]*)\"/g)].map(m=>m[1]).filter(r=>r!=='/');for(const r of refs){if(!fs.existsSync('public'+r)){console.error('missing',r);process.exit(1)}}console.log('ok',refs.length)"
