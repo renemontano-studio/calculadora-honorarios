@@ -1,0 +1,12 @@
+{
+  "name": "calculadora-honorarios",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Free Chilean boleta de honorarios calculator (RM Studio).",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "python3 -m http.server 8080 -d public"
+  }
+}
